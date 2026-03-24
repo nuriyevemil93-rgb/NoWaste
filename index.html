@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoWaste – Save Food. Save Money.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:    #1DB954;
+  --green-d:  #148A3D;
+  --lime:     #C8F135;
+  --orange:   #FF6B2B;
+  --amber:    #FFC107;
+  --bg:       #0A0F0A;
+  --bg2:      #111811;
+  --bg3:      #182018;
+  --card:     #141C14;
+  --border:   rgba(255,255,255,.07);
+  --text:     #F0F5F0;
+  --muted:    #7A907A;
+  --radius:   18px;
+}
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+ 
+/* ════════════════ NAV ════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,15,10,.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 62px;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem; font-weight: 800;
+  letter-spacing: -1px;
+  display: flex; align-items: center; gap: .35rem;
+}
+.logo .no { color: var(--lime); }
+.logo .waste { color: var(--text); }
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; margin-left: 2px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+ 
+.nav-tabs { display: flex; gap: .25rem; }
+.nav-tab {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .9rem; font-weight: 500;
+  color: var(--muted); padding: .5rem .95rem; border-radius: 50px;
+  transition: all .2s;
+}
+.nav-tab:hover { color: var(--text); background: var(--bg3); }
+.nav-tab.active { color: var(--bg); background: var(--lime); font-weight: 600; }
+ 
+.nav-right { display: flex; gap: .75rem; align-items: center; }
+.nav-btn {
+  border: none; cursor: pointer; border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .88rem;
+  padding: .5rem 1.1rem; transition: all .2s;
+}
+.btn-ghost { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--green); color: var(--lime); }
+.btn-cta { background: var(--green); color: #fff; }
+.btn-cta:hover { background: var(--green-d); transform: translateY(-1px); }
+ 
+/* ════════════════ HERO ════════════════ */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 5rem 2rem 4.5rem;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,185,84,.18) 0%, transparent 70%);
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(200,241,53,.08); border: 1px solid rgba(200,241,53,.25);
+  color: var(--lime); border-radius: 50px;
+  padding: .35rem 1rem; font-size: .8rem; font-weight: 600;
+  letter-spacing: .8px; text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800; line-height: 1.0;
+  letter-spacing: -2px; margin-bottom: 1.4rem;
+}
+.hero h1 .accent { color: var(--lime); }
+.hero h1 .accent2 { color: var(--green); }
+.hero-sub {
+  max-width: 500px; margin: 0 auto 2.5rem;
+  color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-hero {
+  border: none; cursor: pointer; border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 1rem;
+  padding: .9rem 2.2rem; transition: all .25s;
+}
+.btn-hero-primary {
+  background: var(--lime); color: var(--bg);
+  box-shadow: 0 0 40px rgba(200,241,53,.3);
+}
+.btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(200,241,53,.45); }
+.btn-hero-sec { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+.btn-hero-sec:hover { border-color: var(--green); }
+ 
+.hero-stats {
+  display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+  margin-top: 4rem; padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+.hstat { text-align: center; }
+.hstat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 800; color: var(--lime);
+  line-height: 1;
+}
+.hstat-label { font-size: .8rem; color: var(--muted); margin-top: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+ 
+/* ════════════════ MAIN LAYOUT ════════════════ */
+.layout {
+  max-width: 1260px; margin: 0 auto;
+  display: grid; grid-template-columns: 260px 1fr;
+  gap: 1.5rem; padding: 2rem 1.5rem 4rem;
+  background: #f7f8f5;
+  border-radius: 0;
+}
+@media(max-width:800px) { .layout { grid-template-columns: 1fr; } }
+ 
+/* ════════════════ SIDEBAR ════════════════ */
+.sidebar { display: flex; flex-direction: column; gap: 1rem; }
+.scard {
+  background: #fff; border: 1px solid #e8ede8;
+  border-radius: var(--radius); padding: 1.3rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.scard h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: .8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: #888; margin-bottom: 1rem;
+}
+ 
+.search-box {
+  display: flex; align-items: center; gap: .6rem;
+  background: #f4f6f4; border: 1px solid #dde8dd;
+  border-radius: 50px; padding: .6rem 1rem;
+  transition: border-color .2s;
+}
+.search-box:focus-within { border-color: var(--green); }
+.search-box span { font-size: .9rem; color: #aaa; }
+.search-box input {
+  background: none; border: none; outline: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .9rem; color: #222; width: 100%;
+}
+.search-box input::placeholder { color: #aaa; }
+ 
+.chip {
+  display: inline-block; margin: .25rem .25rem 0 0;
+  background: #f4f6f4; border: 1px solid #dde8dd;
+  border-radius: 50px; padding: .35rem .85rem;
+  font-size: .82rem; font-weight: 500; cursor: pointer;
+  color: #666; transition: all .2s;
+}
+.chip:hover { border-color: var(--green); color: var(--green-d); }
+.chip.active { background: rgba(29,185,84,.1); border-color: var(--green); color: var(--green-d); font-weight: 600; }
+ 
+.biz-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.biz-chip {
+  background: #f4f6f4; border: 1px solid #dde8dd;
+  border-radius: 12px; padding: .6rem .5rem;
+  text-align: center; cursor: pointer;
+  font-size: .78rem; font-weight: 500; color: #666;
+  transition: all .2s; display: flex; flex-direction: column;
+  align-items: center; gap: .25rem;
+}
+.biz-chip .biz-icon { font-size: 1.2rem; }
+.biz-chip:hover { border-color: var(--green); color: #222; }
+.biz-chip.active { background: rgba(29,185,84,.1); border-color: var(--green); color: var(--green-d); }
+ 
+.post-card-btn {
+  width: 100%; background: var(--green); color: #fff;
+  border: none; border-radius: 50px; cursor: pointer;
+  padding: .9rem; font-size: .95rem; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all .2s; letter-spacing: .2px;
+}
+.post-card-btn:hover { background: var(--green-d); transform: translateY(-1px); }
+ 
+/* ════════════════ LISTINGS ════════════════ */
+.listings-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.2rem; gap: 1rem; flex-wrap: wrap;
+}
+.listings-bar h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 800; color: #1a1a1a;
+}
+.sort-sel {
+  background: #fff; border: 1px solid #dde8dd;
+  color: #333; border-radius: 50px; padding: .45rem 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem;
+  outline: none; cursor: pointer; transition: border-color .2s;
+}
+.sort-sel:focus { border-color: var(--green); }
+ 
+/* view toggle */
+.view-toggle { display: flex; gap: .3rem; }
+.vbtn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--muted); border-radius: 10px; padding: .4rem .7rem;
+  cursor: pointer; font-size: .9rem; transition: all .2s;
+}
+.vbtn.active { background: var(--bg3); border-color: var(--green); color: var(--lime); }
+ 
+.grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
+.list-view { display: flex; flex-direction: column; gap: .75rem; }
+ 
+/* ════════════════ ITEM CARD (grid) ════════════════ */
+.item-card {
+  background: #fff; border: 1px solid #e8ede8;
+  border-radius: var(--radius); overflow: hidden; cursor: pointer;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  animation: fadeUp .4s ease both;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.item-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(29,185,84,.4);
+  box-shadow: 0 12px 40px rgba(0,0,0,.12), 0 0 0 1px rgba(29,185,84,.15);
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+ 
+.card-thumb {
+  height: 150px; display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; position: relative;
+  background: linear-gradient(135deg, #f0f5f0, #e8f0e8);
+}
+.urgency-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; border-radius: 0;
+}
+.urgency-bar.u1 { background: var(--green); }
+.urgency-bar.u2 { background: var(--amber); }
+.urgency-bar.u3 { background: var(--orange); }
+ 
+.card-body { padding: .9rem; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; }
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem; font-weight: 700; line-height: 1.25;
+  color: #1a1a1a;
+}
+.heart-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; color: #bbb; transition: color .2s; flex-shrink: 0;
+}
+.heart-btn:hover, .heart-btn.liked { color: var(--orange); }
+ 
+.biz-label {
+  font-size: .75rem; color: #888;
+  display: flex; align-items: center; gap: .3rem; margin-bottom: .6rem;
+}
+.biz-tag {
+  display: inline-block; border-radius: 4px;
+  padding: .1rem .45rem; font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .3px;
+}
+.biz-market    { background: rgba(29,185,84,.15);  color: var(--green); }
+.biz-bakery    { background: rgba(255,193,7,.15);  color: var(--amber); }
+.biz-restaurant{ background: rgba(255,107,43,.15); color: var(--orange); }
+.biz-hotel     { background: rgba(99,179,237,.15); color: #63b3ed; }
+.biz-cafe      { background: rgba(183,148,246,.15);color: #b794f6; }
+ 
+.price-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+.price-new {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 800; color: var(--lime);
+}
+.price-old {
+  font-size: .82rem; color: var(--muted); text-decoration: line-through;
+}
+.disc-badge {
+  margin-left: auto; background: rgba(255,107,43,.15); color: var(--orange);
+  border-radius: 6px; padding: .15rem .45rem;
+  font-size: .72rem; font-weight: 700;
+}
+ 
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid #eee; padding-top: .7rem; gap: .5rem;
+}
+.expires { font-size: .75rem; color: #999; display: flex; align-items: center; gap: .25rem; }
+.expires.soon { color: var(--orange); }
+ 
+.reserve-btn {
+  background: var(--green); color: #fff; border: none;
+  border-radius: 50px; cursor: pointer; padding: .38rem .9rem;
+  font-size: .78rem; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: all .2s;
+}
+.reserve-btn:hover { background: var(--green-d); transform: scale(1.03); }
+.reserve-btn:disabled { background: var(--bg3); color: var(--muted); cursor: not-allowed; transform: none; }
+ 
+/* ════════════════ LIST CARD ════════════════ */
+.list-card {
+  background: #fff; border: 1px solid #e8ede8;
+  border-radius: var(--radius); display: flex; gap: 1rem;
+  padding: .9rem; cursor: pointer; transition: border-color .2s;
+  animation: fadeUp .35s ease both;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.list-card:hover { border-color: rgba(29,185,84,.4); }
+.list-thumb {
+  width: 70px; height: 70px; border-radius: 12px;
+  background: #f0f5f0; display: flex; align-items: center;
+  justify-content: center; font-size: 2rem; flex-shrink: 0;
+}
+.list-info { flex: 1; }
+.list-name { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; margin-bottom: .25rem; color: #1a1a1a; }
+.list-meta { font-size: .8rem; color: #888; }
+.list-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.list-price { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 800; color: var(--lime); }
+.list-old { font-size: .78rem; color: var(--muted); text-decoration: line-through; }
+ 
+/* ════════════════ SURPRISE BOX ════════════════ */
+.surprise-section {
+  grid-column: 1 / -1; margin-bottom: 1.5rem;
+}
+.surprise-header {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem;
+}
+.surprise-header h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 800; }
+.surprise-badge {
+  background: rgba(255,193,7,.15); color: var(--amber);
+  border: 1px solid rgba(255,193,7,.3);
+  border-radius: 50px; padding: .2rem .7rem;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+}
+.surprise-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 1rem; }
+.sbox {
+  background: linear-gradient(135deg, #fff, #fafdf7);
+  border: 1px solid #e0edd0;
+  border-radius: var(--radius); padding: 1.2rem;
+  cursor: pointer; transition: all .25s;
+  position: relative; overflow: hidden;
+  animation: fadeUp .4s ease both;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.sbox::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--orange));
+}
+.sbox:hover { transform: translateY(-3px); border-color: rgba(255,193,7,.5); box-shadow: 0 8px 30px rgba(255,193,7,.1); }
+.sbox-icon { font-size: 2.2rem; margin-bottom: .6rem; }
+.sbox-store { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 800; margin-bottom: .2rem; color: #1a1a1a; }
+.sbox-desc { font-size: .8rem; color: #777; margin-bottom: .8rem; line-height: 1.5; }
+.sbox-foot { display: flex; align-items: center; justify-content: space-between; }
+.sbox-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--green-d); }
+.sbox-was { font-size: .75rem; color: #aaa; }
+.sbox-btn {
+  background: rgba(255,193,7,.15); color: var(--amber);
+  border: 1px solid rgba(255,193,7,.3); border-radius: 50px;
+  padding: .3rem .8rem; font-size: .78rem; font-weight: 700;
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all .2s;
+}
+.sbox-btn:hover { background: var(--amber); color: var(--bg); }
+.sbox-left { font-size: .72rem; color: #999; margin-top: .5rem; }
+ 
+/* ════════════════ MODAL ════════════════ */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; width: 100%; max-width: 540px;
+  max-height: 90vh; overflow-y: auto; padding: 2rem;
+  position: relative; transform: translateY(24px); transition: transform .3s;
+}
+.overlay.open .modal { transform: translateY(0); }
+.mclose {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 50%; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; color: var(--muted);
+  transition: all .2s;
+}
+.mclose:hover { border-color: var(--orange); color: var(--orange); }
+.modal h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; }
+ 
+.tab-row { display: flex; gap: .4rem; margin-bottom: 1.5rem; background: var(--bg3); border-radius: 50px; padding: .3rem; }
+.mtab {
+  flex: 1; border: none; cursor: pointer; border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .88rem;
+  padding: .55rem; color: var(--muted); background: none; transition: all .2s;
+}
+.mtab.active { background: var(--green); color: #fff; }
+ 
+.form-row { margin-bottom: 1.1rem; }
+.form-row label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .5px; }
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: .7rem 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem;
+  color: var(--text); outline: none; transition: border-color .2s;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--green); }
+.form-row textarea { min-height: 80px; resize: vertical; }
+.form-row select option { background: var(--bg3); }
+.price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+ 
+.emoji-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.eopt {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; cursor: pointer; transition: all .2s;
+}
+.eopt:hover { border-color: var(--green); transform: scale(1.1); }
+.eopt.sel { border-color: var(--lime); background: rgba(200,241,53,.1); }
+ 
+.submit-btn {
+  width: 100%; background: var(--green); color: #fff; border: none;
+  border-radius: 50px; cursor: pointer; padding: 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700;
+  transition: all .2s; margin-top: .75rem;
+  box-shadow: 0 0 30px rgba(29,185,84,.25);
+}
+.submit-btn:hover { background: var(--green-d); box-shadow: 0 0 40px rgba(29,185,84,.4); }
+ 
+/* ════════════════ EMPTY ════════════════ */
+.empty { grid-column: 1/-1; text-align: center; padding: 4rem 2rem; color: var(--muted); }
+.empty .ei { font-size: 2.5rem; margin-bottom: .75rem; }
+ 
+/* ════════════════ TOAST ════════════════ */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); border-radius: 50px;
+  padding: .75rem 1.75rem; font-size: .9rem; font-weight: 600;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5); z-index: 300;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+ 
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="logo"><span class="no">No</span><span class="waste">Waste</span><span class="logo-dot"></span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="setPage('browse',this)">Browse</button>
+    <button class="nav-tab" onclick="setPage('my',this)">My Listings</button>
+    <button class="nav-tab" onclick="setPage('dashboard',this)">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn btn-ghost">Sign in</button>
+    <button class="nav-btn btn-cta" onclick="openModal()">+ List Item</button>
+  </div>
+</nav>
+ 
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="heroSection">
+  <div class="hero-eyebrow">🌿 Fighting food waste in Baku</div>
+  <h1>Rescue food.<br><span class="accent">Save money.</span><br><span class="accent2">Help the planet.</span></h1>
+  <p class="hero-sub">Markets, bakeries, restaurants & hotels sell surplus food at up to 70% off — instead of throwing it away.</p>
+  <div class="hero-actions">
+    <button class="btn-hero btn-hero-primary" onclick="scrollToListings()">Browse Deals ↓</button>
+    <button class="btn-hero btn-hero-sec" onclick="openModal()">List Your Surplus</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num" id="hc1">0</div><div class="hstat-label">Items rescued</div></div>
+    <div class="hstat"><div class="hstat-num" id="hc2">0</div><div class="hstat-label">Partner stores</div></div>
+    <div class="hstat"><div class="hstat-num">₼0</div><div class="hstat-label">Commission earned</div></div>
+  </div>
+</section>
+ 
+<!-- ═══ BROWSE PAGE ═══ -->
+<div id="page-browse">
+<div class="layout" id="listingsSection">
+ 
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="scard">
+      <button class="post-card-btn" onclick="openModal()">＋ List Surplus Item</button>
+    </div>
+    <div class="scard">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchQ" placeholder="Search items…" oninput="render()">
+      </div>
+    </div>
+    <div class="scard">
+      <h4>Business Type</h4>
+      <div class="biz-type-grid" id="bizGrid">
+        <div class="biz-chip active" data-biz="All" onclick="setBiz(this)"><span class="biz-icon">🏪</span>All</div>
+        <div class="biz-chip" data-biz="Market" onclick="setBiz(this)"><span class="biz-icon">🛒</span>Market</div>
+        <div class="biz-chip" data-biz="Bakery" onclick="setBiz(this)"><span class="biz-icon">🥐</span>Bakery</div>
+        <div class="biz-chip" data-biz="Restaurant" onclick="setBiz(this)"><span class="biz-icon">🍽</span>Restaurant</div>
+        <div class="biz-chip" data-biz="Hotel" onclick="setBiz(this)"><span class="biz-icon">🏨</span>Hotel</div>
+        <div class="biz-chip" data-biz="Cafe" onclick="setBiz(this)"><span class="biz-icon">☕</span>Cafe</div>
+      </div>
+    </div>
+    <div class="scard">
+      <h4>Urgency</h4>
+      <div id="urgChips">
+        <span class="chip active" data-urg="All" onclick="setUrg(this)">All</span>
+        <span class="chip" data-urg="today" onclick="setUrg(this)" style="color:#22c55e">Expires today</span>
+        <span class="chip" data-urg="2days" onclick="setUrg(this)" style="color:#f59e0b">2 days</span>
+        <span class="chip" data-urg="3days" onclick="setUrg(this)">3 days</span>
+      </div>
+    </div>
+    <div class="scard">
+      <h4>Discount</h4>
+      <div id="discChips">
+        <span class="chip active" data-disc="0" onclick="setDisc(this)">Any</span>
+        <span class="chip" data-disc="30" onclick="setDisc(this)">30%+</span>
+        <span class="chip" data-disc="50" onclick="setDisc(this)">50%+</span>
+        <span class="chip" data-disc="70" onclick="setDisc(this)">70%+</span>
+      </div>
+    </div>
+  </aside>
+ 
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- SURPRISE BOXES -->
+    <div class="surprise-section" id="surpriseSection">
+      <div class="surprise-header">
+        <h2>🎁 Surprise Boxes</h2>
+      </div>
+      <div class="surprise-grid" id="surpriseGrid"></div>
+    </div>
+ 
+    <!-- INDIVIDUAL ITEMS -->
+    <div class="listings-bar">
+      <h2 id="listTitle">Individual Items</h2>
+      <div style="display:flex;gap:.75rem;align-items:center">
+        <select class="sort-sel" onchange="render()">
+          <option value="newest">Newest</option>
+          <option value="disc">Most discounted</option>
+          <option value="price">Lowest price</option>
+          <option value="exp">Expiring soon</option>
+        </select>
+        <div class="view-toggle">
+          <button class="vbtn active" id="vgrid" onclick="setView('grid')">⊞</button>
+          <button class="vbtn" id="vlist" onclick="setView('list')">☰</button>
+        </div>
+      </div>
+    </div>
+    <div id="itemsGrid" class="grid-view"></div>
+  </main>
+</div>
+</div>
+ 
+<!-- ═══ MY LISTINGS PAGE ═══ -->
+<div id="page-my" style="display:none;max-width:900px;margin:2rem auto;padding:0 1.5rem">
+  <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:1.25rem">My Listings</h2>
+  <div id="myListingsContainer"></div>
+</div>
+ 
+<!-- ═══ DASHBOARD PAGE ═══ -->
+<div id="page-dashboard" style="display:none;max-width:900px;margin:2rem auto;padding:0 1.5rem">
+  <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:1.5rem">📊 Platform Dashboard</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2rem" id="dashCards"></div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;margin-bottom:1rem">Recent Transactions</h3>
+    <div id="dashTx"></div>
+  </div>
+</div>
+ 
+<!-- ═══ MODAL ═══ -->
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <h2>📋 List Surplus</h2>
+    <div class="tab-row">
+      <button class="mtab active" id="tab-item" onclick="switchTab('item')">Individual Item</button>
+      <button class="mtab" id="tab-box" onclick="switchTab('box')">Surprise Box</button>
+    </div>
+ 
+    <!-- ITEM FORM -->
+    <div id="form-item">
+      <div class="form-row">
+        <label>Business Name *</label>
+        <input type="text" id="f-bname" placeholder="e.g. Bravo Supermarket, Çörək Evi…">
+      </div>
+      <div class="form-row">
+        <label>Business Type *</label>
+        <select id="f-btype">
+          <option value="">Select…</option>
+          <option>Market</option><option>Bakery</option>
+          <option>Restaurant</option><option>Hotel</option><option>Cafe</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Item Name *</label>
+        <input type="text" id="f-iname" placeholder="e.g. Whole grain bread, Chicken salad…">
+      </div>
+      <div class="form-row">
+        <label>Description</label>
+        <textarea id="f-desc" placeholder="Any details about this item…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Pick icon</label>
+        <div class="emoji-row" id="emojiRow"></div>
+      </div>
+      <div class="form-row price-inputs">
+        <div>
+          <label>Original Price (₼) *</label>
+          <input type="number" id="f-orig" placeholder="5.00" step="0.01" min="0" oninput="calcDiscount()">
+        </div>
+        <div>
+          <label>Sale Price (₼) *</label>
+          <input type="number" id="f-sale" placeholder="2.00" step="0.01" min="0" oninput="calcDiscount()">
+        </div>
+      </div>
+      <div class="form-row" style="display:flex;align-items:center;gap:1rem">
+        <div id="discPreview" style="font-size:.85rem;color:var(--lime);font-weight:700"></div>
+        <div id="commPreview" style="font-size:.8rem;color:var(--muted)"></div>
+      </div>
+      <div class="form-row">
+        <label>Expires *</label>
+        <select id="f-exp">
+          <option value="today">Today</option>
+          <option value="2days">In 2 days</option>
+          <option value="3days" selected>In 3 days</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Location</label>
+        <input type="text" id="f-loc" placeholder="e.g. Nizami street, Baku">
+      </div>
+      <button class="submit-btn" onclick="submitItem()">List for Sale 🚀</button>
+    </div>
+ 
+    <!-- BOX FORM -->
+    <div id="form-box" style="display:none">
+      <div class="form-row">
+        <label>Store Name *</label>
+        <input type="text" id="b-sname" placeholder="e.g. Araz Market, Çörəkçi…">
+      </div>
+      <div class="form-row">
+        <label>Store Type *</label>
+        <select id="b-stype">
+          <option value="">Select…</option>
+          <option>Market</option><option>Bakery</option>
+          <option>Restaurant</option><option>Hotel</option><option>Cafe</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Box Description</label>
+        <textarea id="b-desc" placeholder="What kind of items might be in this surprise box? (Customers love hints!)"></textarea>
+      </div>
+      <div class="form-row price-inputs">
+        <div>
+          <label>Original Value (₼) *</label>
+          <input type="number" id="b-orig" placeholder="20.00" step="0.01" min="0" oninput="calcBoxDiscount()">
+        </div>
+        <div>
+          <label>Box Price (₼) *</label>
+          <input type="number" id="b-price" placeholder="7.00" step="0.01" min="0" oninput="calcBoxDiscount()">
+        </div>
+      </div>
+      <div id="boxDiscPreview" style="font-size:.85rem;color:var(--lime);font-weight:700;margin-bottom:.75rem"></div>
+      <div class="form-row">
+        <label>Boxes Available</label>
+        <input type="number" id="b-qty" placeholder="5" min="1" value="5">
+      </div>
+      <div class="form-row">
+        <label>Pickup time</label>
+        <input type="text" id="b-time" placeholder="e.g. 20:00 – 21:00">
+      </div>
+      <div class="form-row">
+        <label>Location</label>
+        <input type="text" id="b-loc" placeholder="e.g. 28 May, Baku">
+      </div>
+      <button class="submit-btn" onclick="submitBox()">List Surprise Box 🎁</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+ 
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const EMOJIS = ['🥖','🥗','🍱','🍕','🥩','🧁','🍰','🥐','🍜','🥫','🧀','🍣','🥙','🫙','🥛','🍎','🍇','🥦','🫓','📦'];
+let selEmoji = '🍱';
+ 
+const BIZ_CLASS = { Market:'biz-market', Bakery:'biz-bakery', Restaurant:'biz-restaurant', Hotel:'biz-hotel', Cafe:'biz-cafe' };
+ 
+const COMMISSION_RATE = 0.15; // 15%
+ 
+let items = [
+  { id:1, type:'item', name:'Whole-grain loaf (3-pack)', biz:'Çörək Evi', bizType:'Bakery', emoji:'🥖', orig:3.50, sale:1.20, exp:'today', loc:'Nizami st.', time:Date.now()-3600000*1, reserved:false },
+  { id:2, type:'item', name:'Ready-made salad bowl', biz:'Bravo Supermarket', bizType:'Market', emoji:'🥗', orig:5.80, sale:2.20, exp:'today', loc:'Hüseyn Cavid Ave.', time:Date.now()-3600000*2, reserved:false },
+  { id:3, type:'item', name:'Grilled chicken plate', biz:'Dolma Restaurant', bizType:'Restaurant', emoji:'🍽', orig:9.00, sale:3.50, exp:'today', loc:'İçəri şəhər', time:Date.now()-3600000*3, reserved:false },
+  { id:4, type:'item', name:'Assorted pastries (×6)', biz:'Vanilla Bakery', bizType:'Bakery', emoji:'🧁', orig:6.00, sale:2.00, exp:'2days', loc:'Sahil metro', time:Date.now()-3600000*5, reserved:false },
+  { id:5, type:'item', name:'Yogurt & dairy pack', biz:'Araz Market', bizType:'Market', emoji:'🥛', orig:4.20, sale:1.80, exp:'2days', loc:'Narimanov', time:Date.now()-3600000*6, reserved:false },
+  { id:6, type:'item', name:'Buffet surplus box', biz:'Fairmont Baku', bizType:'Hotel', emoji:'🍱', orig:18.00, sale:6.00, exp:'today', loc:'Flame Towers area', time:Date.now()-3600000*2, reserved:false },
+  { id:7, type:'item', name:'Specialty coffee beans 250g', biz:'Copper Coffee', bizType:'Cafe', emoji:'☕', orig:8.50, sale:3.00, exp:'3days', loc:'Fountains Sq.', time:Date.now()-3600000*8, reserved:false },
+  { id:8, type:'item', name:'Sushi tray (12 pcs)', biz:'Sushi House', bizType:'Restaurant', emoji:'🍣', orig:14.00, sale:5.00, exp:'today', loc:'Nizami', time:Date.now()-3600000*1.5, reserved:false },
+];
+ 
+let surpriseBoxes = [
+  { id:'s1', store:'Çörək Evi', storeType:'Bakery', desc:'A mix of today\'s freshly baked breads & pastries — whatever didn\'t sell!', emoji:'🥐', orig:12, price:4.00, qty:5, left:3, time:'19:00–20:30', loc:'Nizami st.' },
+  { id:'s2', store:'Bravo Supermarket', storeType:'Market', desc:'Mixed grocery bag — dairy, deli, snacks expiring within 2 days.', emoji:'🛒', orig:20, price:6.50, qty:8, left:5, time:'20:00–21:00', loc:'Hüseyn Cavid Ave.' },
+  { id:'s3', store:'Fairmont Baku', storeType:'Hotel', desc:'Upscale hotel buffet leftovers — gourmet guaranteed.', emoji:'🏨', orig:35, price:10.00, qty:4, left:2, time:'21:30–22:00', loc:'Flame Towers' },
+  { id:'s4', store:'Dolma Restaurant', storeType:'Restaurant', desc:'End-of-day kitchen surplus — traditional Azerbaijani dishes.', emoji:'🍽', orig:16, price:5.50, qty:6, left:4, time:'22:00–22:30', loc:'İçəri şəhər' },
+];
+ 
+let nextId = 9;
+ 
+// ─── FILTERS ────────────────────────────────────────────────────────────────
+let fBiz='All', fUrg='All', fDisc=0, viewMode='grid';
+ 
+function setBiz(el){ document.querySelectorAll('[data-biz]').forEach(e=>e.classList.remove('active')); el.classList.add('active'); fBiz=el.dataset.biz; render(); }
+function setUrg(el){ document.querySelectorAll('[data-urg]').forEach(e=>e.classList.remove('active')); el.classList.add('active'); fUrg=el.dataset.urg; render(); }
+function setDisc(el){ document.querySelectorAll('[data-disc]').forEach(e=>e.classList.remove('active')); el.classList.add('active'); fDisc=parseInt(el.dataset.disc); render(); }
+function setView(v){ viewMode=v; document.getElementById('vgrid').classList.toggle('active',v==='grid'); document.getElementById('vlist').classList.toggle('active',v==='list'); render(); }
+ 
+// ─── RENDER ─────────────────────────────────────────────────────────────────
+function disc(orig,sale){ return Math.round((1-sale/orig)*100); }
+function expLabel(exp){ return exp==='today'?'⚠ Expires today': exp==='2days'?'Expires in 2 days':'Expires in 3 days'; }
+function urgClass(exp){ return exp==='today'?'u3':exp==='2days'?'u2':'u1'; }
+function expSoon(exp){ return exp==='today'; }
+ 
+function render(){
+  const q = document.getElementById('searchQ').value.toLowerCase();
+  const sort = document.querySelector('.sort-sel').value;
+ 
+  let data = items.filter(i=>{
+    const mBiz  = fBiz==='All' || i.bizType===fBiz;
+    const mUrg  = fUrg==='All' || i.exp===fUrg;
+    const mDisc = disc(i.orig,i.sale) >= fDisc;
+    const mQ    = !q || i.name.toLowerCase().includes(q) || i.biz.toLowerCase().includes(q);
+    return mBiz && mUrg && mDisc && mQ;
+  });
+ 
+  if(sort==='disc')       data.sort((a,b)=>disc(b.orig,b.sale)-disc(a.orig,a.sale));
+  else if(sort==='price') data.sort((a,b)=>a.sale-b.sale);
+  else if(sort==='exp')   data.sort((a,b)=>{ const o={today:0,'2days':1,'3days':2}; return o[a.exp]-o[b.exp]; });
+  else                    data.sort((a,b)=>b.time-a.time);
+ 
+  document.getElementById('listTitle').textContent = `Individual Items (${data.length})`;
+ 
+  const grid = document.getElementById('itemsGrid');
+  grid.className = viewMode==='grid' ? 'grid-view' : 'list-view';
+ 
+  if(!data.length){ grid.innerHTML=`<div class="empty"><div class="ei">🔍</div><p>No items match your filters.</p></div>`; return; }
+ 
+  grid.innerHTML = data.map((item,i)=>{
+    const d = disc(item.orig,item.sale);
+    if(viewMode==='list') return `
+      <div class="list-card" style="animation-delay:${i*40}ms">
+        <div class="list-thumb">${item.emoji}</div>
+        <div class="list-info">
+          <div class="list-name">${item.name}</div>
+          <div class="list-meta"><span class="biz-tag ${BIZ_CLASS[item.bizType]||''}">${item.bizType}</span> ${item.biz} · ${item.loc}</div>
+          <div style="font-size:.75rem;color:${expSoon(item.exp)?'var(--orange)':'var(--muted)'};margin-top:.3rem">${expLabel(item.exp)}</div>
+        </div>
+        <div class="list-right">
+          <div><div class="list-price">₼${item.sale.toFixed(2)}</div><div class="list-old">₼${item.orig.toFixed(2)}</div></div>
+          <button class="reserve-btn" ${item.reserved?'disabled':''} onclick="reserve(${item.id},event)">${item.reserved?'Reserved':'Reserve'}</button>
+        </div>
+      </div>`;
+    return `
+      <div class="item-card" style="animation-delay:${i*50}ms">
+        <div class="card-thumb">${item.emoji}<div class="urgency-bar ${urgClass(item.exp)}"></div></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">${item.name}</div>
+            <button class="heart-btn" onclick="like(this,event)">♡</button>
+          </div>
+          <div class="biz-label"><span class="biz-tag ${BIZ_CLASS[item.bizType]||''}">${item.bizType}</span>${item.biz}</div>
+          <div class="price-row">
+            <span class="price-new">₼${item.sale.toFixed(2)}</span>
+            <span class="price-old">₼${item.orig.toFixed(2)}</span>
+            <span class="disc-badge">-${d}%</span>
+          </div>
+          <div class="card-foot">
+            <span class="expires ${expSoon(item.exp)?'soon':''}">${expSoon(item.exp)?'⚠':'🕐'} ${expLabel(item.exp)}</span>
+            <button class="reserve-btn" ${item.reserved?'disabled':''} onclick="reserve(${item.id},event)">${item.reserved?'✓ Reserved':'Reserve'}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+ 
+  // Surprise boxes
+  renderSurprise();
+  updateStats();
+}
+ 
+function renderSurprise(){
+  const sb = document.getElementById('surpriseGrid');
+  const show = fBiz==='All' || surpriseBoxes.some(b=>b.storeType===fBiz);
+  document.getElementById('surpriseSection').style.display = show ? '' : 'none';
+  const boxes = fBiz==='All' ? surpriseBoxes : surpriseBoxes.filter(b=>b.storeType===fBiz);
+  sb.innerHTML = boxes.map((b,i)=>{
+    const d = disc(b.orig,b.price);
+    return `
+    <div class="sbox" style="animation-delay:${i*60}ms">
+      <div class="sbox-icon">${b.emoji}</div>
+      <div class="sbox-store">${b.store}</div>
+      <div class="biz-label"><span class="biz-tag ${BIZ_CLASS[b.storeType]||''}">${b.storeType}</span>📍 ${b.loc}</div>
+      <div class="sbox-desc">${b.desc}</div>
+      <div class="sbox-foot">
+        <div>
+          <div class="sbox-price">₼${b.price.toFixed(2)} <span style="font-size:.7rem;color:var(--orange);font-weight:700">-${d}%</span></div>
+          <div class="sbox-was">Worth ₼${b.orig.toFixed(2)}</div>
+        </div>
+        <button class="sbox-btn" onclick="reserveBox('${b.id}',this)">Grab Box 🎁</button>
+      </div>
+      <div class="sbox-left">⏰ ${b.time} · ${b.left}/${b.qty} left</div>
+    </div>`;
+  }).join('');
+}
+ 
+function updateStats(){
+  document.getElementById('hc1').textContent = items.length + surpriseBoxes.length;
+  const stores = new Set([...items.map(i=>i.biz),...surpriseBoxes.map(b=>b.store)]);
+  document.getElementById('hc2').textContent = stores.size;
+}
+ 
+// ─── ACTIONS ─────────────────────────────────────────────────────────────────
+function reserve(id, e){
+  e.stopPropagation();
+  const item = items.find(i=>i.id===id);
+  if(!item||item.reserved) return;
+  item.reserved = true;
+  const comm = (item.sale * COMMISSION_RATE).toFixed(2);
+  render();
+  showToast(`✅ Reserved! NoWaste earns ₼${comm} commission`);
+}
+function reserveBox(id, btn){
+  const box = surpriseBoxes.find(b=>b.id===id);
+  if(!box||box.left===0) return;
+  box.left--;
+  const comm = (box.price * COMMISSION_RATE).toFixed(2);
+  if(box.left===0) btn.textContent='Sold out'; btn.disabled=true;
+  renderSurprise();
+  showToast(`🎁 Box reserved from ${box.store}! NoWaste earns ₼${comm}`);
+}
+function like(btn, e){ e.stopPropagation(); btn.classList.toggle('liked'); btn.textContent = btn.classList.contains('liked') ? '❤️' : '♡'; }
+ 
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+let activeTab = 'item';
+function openModal(){ document.getElementById('overlay').classList.add('open'); buildEmojiRow(); }
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+function outsideClose(e){ if(e.target.id==='overlay') closeModal(); }
+function switchTab(t){
+  activeTab=t;
+  document.getElementById('tab-item').classList.toggle('active',t==='item');
+  document.getElementById('tab-box').classList.toggle('active',t==='box');
+  document.getElementById('form-item').style.display = t==='item'?'':'none';
+  document.getElementById('form-box').style.display  = t==='box'?'':'none';
+}
+function buildEmojiRow(){
+  document.getElementById('emojiRow').innerHTML = EMOJIS.map(e=>`
+    <div class="eopt ${e===selEmoji?'sel':''}" onclick="pickEmoji('${e}',this)">${e}</div>`).join('');
+}
+function pickEmoji(e,el){ selEmoji=e; document.querySelectorAll('.eopt').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); }
+ 
+function calcDiscount(){
+  const o=parseFloat(document.getElementById('f-orig').value||0);
+  const s=parseFloat(document.getElementById('f-sale').value||0);
+  if(o>0&&s>0&&s<o){
+    const d=Math.round((1-s/o)*100);
+    const c=(s*COMMISSION_RATE).toFixed(2);
+    document.getElementById('discPreview').textContent=`-${d}% discount`;
+    document.getElementById('commPreview').textContent=`NoWaste commission: ₼${c}`;
+  } else { document.getElementById('discPreview').textContent=''; document.getElementById('commPreview').textContent=''; }
+}
+function calcBoxDiscount(){
+  const o=parseFloat(document.getElementById('b-orig').value||0);
+  const p=parseFloat(document.getElementById('b-price').value||0);
+  if(o>0&&p>0&&p<o){ const d=Math.round((1-p/o)*100); document.getElementById('boxDiscPreview').textContent=`-${d}% off · Commission: ₼${(p*COMMISSION_RATE).toFixed(2)}`; }
+  else document.getElementById('boxDiscPreview').textContent='';
+}
+ 
+function submitItem(){
+  const bname=document.getElementById('f-bname').value.trim();
+  const btype=document.getElementById('f-btype').value;
+  const iname=document.getElementById('f-iname').value.trim();
+  const orig =parseFloat(document.getElementById('f-orig').value);
+  const sale =parseFloat(document.getElementById('f-sale').value);
+  const exp  =document.getElementById('f-exp').value;
+  const loc  =document.getElementById('f-loc').value.trim()||'Baku';
+  const desc =document.getElementById('f-desc').value.trim();
+  if(!bname||!btype||!iname||!orig||!sale){ showToast('⚠ Please fill required fields'); return; }
+  if(sale>=orig){ showToast('⚠ Sale price must be lower than original'); return; }
+  items.unshift({ id:nextId++, type:'item', name:iname, biz:bname, bizType:btype, emoji:selEmoji, orig, sale, exp, loc, desc, time:Date.now(), reserved:false });
+  closeModal(); clearItemForm(); render();
+  showToast(`🚀 "${iname}" is now live!`);
+}
+ 
+function submitBox(){
+  const sname=document.getElementById('b-sname').value.trim();
+  const stype=document.getElementById('b-stype').value;
+  const orig =parseFloat(document.getElementById('b-orig').value);
+  const price=parseFloat(document.getElementById('b-price').value);
+  const qty  =parseInt(document.getElementById('b-qty').value)||5;
+  const time2=document.getElementById('b-time').value.trim()||'20:00–21:00';
+  const loc  =document.getElementById('b-loc').value.trim()||'Baku';
+  const desc =document.getElementById('b-desc').value.trim();
+  if(!sname||!stype||!orig||!price){ showToast('⚠ Please fill required fields'); return; }
+  if(price>=orig){ showToast('⚠ Box price must be lower than value'); return; }
+  const emojiMap={Market:'🛒',Bakery:'🥐',Restaurant:'🍽',Hotel:'🏨',Cafe:'☕'};
+  surpriseBoxes.unshift({ id:'s'+Date.now(), store:sname, storeType:stype, emoji:emojiMap[stype]||'📦', desc:desc||'Surprise mix of today\'s surplus items.', orig, price, qty, left:qty, time:time2, loc });
+  closeModal(); clearBoxForm(); render();
+  showToast(`🎁 Surprise box from ${sname} is live!`);
+}
+ 
+function clearItemForm(){ ['f-bname','f-btype','f-iname','f-desc','f-orig','f-sale','f-loc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; }); document.getElementById('discPreview').textContent=''; document.getElementById('commPreview').textContent=''; }
+function clearBoxForm(){ ['b-sname','b-stype','b-desc','b-orig','b-price','b-qty','b-time','b-loc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; }); document.getElementById('boxDiscPreview').textContent=''; }
+ 
+// ─── PAGES ────────────────────────────────────────────────────────────────────
+function setPage(p,btn){
+  ['browse','my','dashboard'].forEach(x=>{ document.getElementById('page-'+x).style.display='none'; });
+  document.getElementById('heroSection') && null;
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('page-'+p).style.display='';
+  document.getElementById('heroSection').style.display = p==='browse'?'':'none';
+  if(p==='my') renderMyListings();
+  if(p==='dashboard') renderDashboard();
+}
+ 
+function renderMyListings(){
+  const c=document.getElementById('myListingsContainer');
+  if(!items.length){ c.innerHTML='<div class="empty"><div class="ei">📭</div><p>No listings yet. Add your first one!</p></div>'; return; }
+  c.innerHTML = items.map(item=>{
+    const d=disc(item.orig,item.sale);
+    const comm=(item.sale*COMMISSION_RATE).toFixed(2);
+    return `<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;gap:1rem;padding:1rem;margin-bottom:.75rem;align-items:center">
+      <div style="font-size:2rem">${item.emoji}</div>
+      <div style="flex:1">
+        <div style="font-family:'Syne',sans-serif;font-weight:700">${item.name}</div>
+        <div style="font-size:.8rem;color:var(--muted)">${item.biz} · ${item.bizType} · ${item.loc}</div>
+        <div style="font-size:.78rem;color:var(--lime);margin-top:.2rem">₼${item.sale.toFixed(2)} (-${d}%) · Commission: ₼${comm}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:.78rem;padding:.25rem .65rem;border-radius:50px;background:${item.reserved?'rgba(29,185,84,.15)':'rgba(255,193,7,.1)'};color:${item.reserved?'var(--green)':'var(--amber)'}">
+          ${item.reserved?'✓ Reserved':'Active'}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+ 
+function renderDashboard(){
+  const totalItems = items.length + surpriseBoxes.length;
+  const reserved = items.filter(i=>i.reserved).length;
+  const totalComm = items.filter(i=>i.reserved).reduce((s,i)=>s+(i.sale*COMMISSION_RATE),0);
+  const stores = new Set([...items.map(i=>i.biz),...surpriseBoxes.map(b=>b.store)]).size;
+ 
+  const cards = [
+    { label:'Total Listings', val:totalItems, icon:'📦', color:'var(--green)' },
+    { label:'Reservations', val:reserved, icon:'✅', color:'var(--lime)' },
+    { label:'Partner Stores', val:stores, icon:'🏪', color:'var(--amber)' },
+    { label:'Commission (₼)', val:'₼'+totalComm.toFixed(2), icon:'💰', color:'var(--orange)' },
+  ];
+  document.getElementById('dashCards').innerHTML = cards.map(c=>`
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:1.5rem;margin-bottom:.4rem">${c.icon}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:${c.color}">${c.val}</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">${c.label}</div>
+    </div>`).join('');
+ 
+  const tx = items.filter(i=>i.reserved).map(i=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-size:.9rem;font-weight:600">${i.emoji} ${i.name}</div>
+        <div style="font-size:.78rem;color:var(--muted)">${i.biz}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:.9rem;color:var(--lime);font-weight:700">+₼${(i.sale*COMMISSION_RATE).toFixed(2)}</div>
+        <div style="font-size:.72rem;color:var(--muted)">15% of ₼${i.sale.toFixed(2)}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('dashTx').innerHTML = tx || '<div style="color:var(--muted);font-size:.9rem;text-align:center;padding:2rem">No transactions yet</div>';
+}
+ 
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+let tTimer;
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tTimer); tTimer=setTimeout(()=>t.classList.remove('show'),3000); }
+ 
+// ─── MISC ─────────────────────────────────────────────────────────────────────
+function scrollToListings(){ document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'}); }
+ 
+// ─── ANIMATE COUNTERS ─────────────────────────────────────────────────────────
+function animateCount(id, target, prefix='', suffix=''){
+  let n=0; const step=Math.ceil(target/30);
+  const iv=setInterval(()=>{ n=Math.min(n+step,target); document.getElementById(id).textContent=prefix+n+suffix; if(n>=target) clearInterval(iv); },40);
+}
+animateCount('hc1', items.length+surpriseBoxes.length);
+animateCount('hc2', new Set([...items.map(i=>i.biz),...surpriseBoxes.map(b=>b.store)]).size);
+ 
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
+ 
